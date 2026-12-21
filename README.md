@@ -30,6 +30,17 @@ npm run dev
 
 Open the local URL printed by Vite. Its development server proxies `/api` requests to Django at `127.0.0.1:8000`. SQLite data is stored in `backend/db.sqlite3`.
 
+## Run the API with Docker
+
+From the repository root, build and run the Django API:
+
+```powershell
+docker build -t daylist-api .
+docker run --rm -p 8000:8000 daylist-api
+```
+
+The container applies database migrations on startup. The SQLite database lives in the container, so its data is removed when the container is removed. Run the frontend locally as described above; its Vite proxy can connect to the API at `127.0.0.1:8000`.
+
 ## API
 
 - `GET /api/todos/` — list tasks
